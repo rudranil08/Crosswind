@@ -62,6 +62,27 @@ function draw() {
     ctx.fillText(`Plane Position: (${planeX}, ${planeY.toFixed(0)})`, 10, 30);
     ctx.fillText(`Game State: ${gameState}`, 10, 60);
     ctx.fillText(`Wind: ${wind.toFixed(1)}`, 10, 90);
+
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 48px Georgia';
+
+    if (gameState === 'landed') {
+        ctx.fillStyle = 'black';
+        ctx.fillText('Smooth landing!', 450, 200);
+    }
+
+    if (gameState === 'crashed') {
+        ctx.fillStyle = 'darkred';
+        ctx.fillText('Crashed!', 450, 200);
+    }
+
+    if (gameState !== 'flying') {
+        ctx.fillStyle = 'black';
+        ctx.font = '20px Georgia';
+        ctx.fillText('Press R to fly again', 450, 250);
+    }
+
+    ctx.textAlign = 'left';
 }
 
 function loop() {
