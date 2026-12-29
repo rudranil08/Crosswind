@@ -7,6 +7,7 @@ let upPressed = false;
 let downPressed = false;
 let gameState = 'flying';
 let wind = 0;
+let speedY = 0;
 
 document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowUp') {
@@ -18,6 +19,7 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'r' && gameState !== 'flying') {
         planeX = 80;
         planeY = 100;
+        speedY = 0;
         gameState = 'flying';
     }
 });
@@ -65,14 +67,15 @@ function draw() {
 function loop() {
     if (gameState === 'flying') {
         if (upPressed) {
-            planeY -= 1.5;
+            speedY = -1.5;
         } else if (downPressed) {
-            planeY += 2.5;
+            speedY = 2.5;
         } else {
-            planeY += 1;
+            speedY = 1;
         }
 
-        planeY += wind;
+        speedY += wind;
+        planeY += speedY;
         planeX += 2;
 
         if (planeY < 0) {
@@ -81,7 +84,7 @@ function loop() {
 
         if (planeY > 405) {
             planeY = 405;
-            if (planeX > 500 && planeX < 800) {
+            if (planeX > 500 && planeX < 800 && speedY < 1.8) {
                 gameState = 'landed';
             } else {
                 gameState = 'crashed';
